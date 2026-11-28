@@ -18,12 +18,13 @@ The point was never just "chat in a headset." The point is a live test loop:
 
 No cable. The player plays standing, full-force, in a small room. A link cable is a hazard, not a workflow.
 
-## What's here
+## What it is
 
-- `app/` — the Android WebView wrapper source (Muse / Stream / Reload / Back toolbar, WebRTC mic/camera permissions for voice, HTML5 fullscreen video, file-upload chooser, and a keep-alive foreground service so the panel survives alongside immersive games).
-- `bridge/` — the laptop-side bridge scripts: the Wi-Fi frame loop (one-eye crop, ~1 s pulls over a persistent SSH tunnel), status checks, and the v1.3 live-video stream scripts (adb screenrecord → ffmpeg decode).
-- `docs/STREAMING_DESIGN.md` — the streaming design notes, including why Meta's native casting could not be used and why the adb bridge won.
-- `build-local.sh` — the no-Gradle build pipeline (javac + aapt2 + d8 + zipalign + apksigner) used to produce the APK.
+- **The app** — an Android WebView wrapper (Muse / Stream / Reload / Back toolbar, WebRTC mic/camera permissions for voice, HTML5 fullscreen video, file-upload chooser) with a keep-alive foreground service so the panel survives alongside immersive games.
+- **The bridge** — laptop-side scripts: a Wi-Fi frame loop (one-eye crop, ~1 s pulls over a persistent SSH tunnel), status checks, and the v1.3 live-video stream pipeline (adb screenrecord → ffmpeg decode).
+- **The design** — Meta's native casting could not be used (it requires signing into the headset's Meta account on a new surface); the account-independent adb bridge is the route that works.
+
+**This repo is the public record of the project. The source code is not published here — it stays with Ford Productions.**
 
 ## Status
 
@@ -38,13 +39,8 @@ No cable. The player plays standing, full-force, in a small room. A link cable i
 - Wi-Fi adb resets when the headset fully reboots; it needs the cable once, for about ten seconds, to re-enable.
 - This is an unofficial project. It is not affiliated with or endorsed by Meta or the Muse team. It wraps the public muse.ai web app.
 
-## Install sketch
+## Rights
 
-1. Build the APK with `build-local.sh` (JDK 17 + Android SDK build-tools 34), or use a release APK.
-2. Enable Developer Mode on the Quest and `adb install` the APK.
-3. It appears under Library → Unknown Sources as **Muse for Quest**.
-4. For the live-view bridge: `adb tcpip 5555`, connect over Wi-Fi, run `bridge/frame-loop2.ps1` on the laptop.
+Copyright © 2026 Jean Rodriguez Morales / Ford Productions. **All rights reserved.**
 
-## License
-
-MIT — see `LICENSE`. Copyright © 2026 Jean Rodriguez Morales / Ford Productions.
+Muse for Quest was designed and built by Ford Productions, first working version November 27, 2026. This repository and its commit history are the public timestamp of that work. The source code is proprietary and is not licensed for use, copying, or distribution.
